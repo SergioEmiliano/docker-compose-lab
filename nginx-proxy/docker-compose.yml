@@ -1,0 +1,22 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  app:
+    image: eclipse-temurin:17-jre-alpine
+    working_dir: /app
+    volumes:
+      - ./app.jar:/app/app.jar
+    command: java -jar app.jar
+    expose:
+      - "8080"
+    restart: unless-stopped
